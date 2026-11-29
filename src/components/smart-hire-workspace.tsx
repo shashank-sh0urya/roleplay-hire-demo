@@ -25,6 +25,7 @@ import {
   Home,
   LayoutDashboard,
   Lightbulb,
+  LogOut,
   MapPin,
   MessageCircle,
   MessageSquareText,
@@ -84,6 +85,8 @@ import {
   type JobType,
 } from "@/lib/smart-hire-data";
 import { useSmartHire } from "@/components/smart-hire-provider";
+import { useSmartHireAuth } from "@/components/smart-hire-auth-provider";
+import { RealHiringWorkspace } from "@/components/real-hiring-workspace";
 
 export type WorkspaceView =
   | "dashboard"
@@ -150,6 +153,7 @@ export function pageHead(title: string, description: string) {
 
 export function SmartHireWorkspace({ view }: { view: WorkspaceView }) {
   const { state, setRole } = useSmartHire();
+  const account = useSmartHireAuth();
   const [accountPickerOpen, setAccountPickerOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickChatOpen, setQuickChatOpen] = useState(false);
@@ -163,7 +167,7 @@ export function SmartHireWorkspace({ view }: { view: WorkspaceView }) {
           <span className="brand-mark"><BriefcaseBusiness size={20} /></span>
           <span><strong>SmartHire</strong><small>AI career studio</small></span>
         </Link>
-        <div className="demo-label"><span className="demo-dot" /> DEMO WORKSPACE</div>
+        <div className="demo-label"><span className="demo-dot" /> {account.mode === "real" ? "REAL ACCOUNT" : "DEMO WORKSPACE"}</div>
         <div className="sidebar-section-label">YOUR CAREER</div>
         <nav className="workspace-nav" aria-label="Main navigation">
           {navItems.slice(0, 10).map((item) => <NavItem key={item.to} item={item} active={view === item.view} />)}
@@ -173,12 +177,12 @@ export function SmartHireWorkspace({ view }: { view: WorkspaceView }) {
           {navItems.slice(10, 12).map((item) => <NavItem key={item.to} item={item} active={view === item.view} />)}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sample-note"><ShieldCheck size={16} /><span>Sample people, employers, openings, and interview details</span></div>
-          <Button variant="outline" className="role-switch" onClick={() => setAccountPickerOpen(true)}>
+          <div className="sample-note"><ShieldCheck size={16} /><span>{account.mode === "real" ? "Only your account records appear here; sample content stays separate." : "Sample people, employers, openings, and interview details"}</span></div>
+          {account.mode === "demo" && <Button variant="outline" className="role-switch" onClick={() => setAccountPickerOpen(true)}>
             <span className="avatar-initials">{roleInitial(state.role)}</span>
             <span className="role-switch-copy"><span>{roleTitle(state.role)} demo</span><small>Switch demo account</small></span>
             <ChevronRight size={15} />
-          </Button>
+          </Button>}
         </div>
       </aside>
 
@@ -188,7 +192,7 @@ export function SmartHireWorkspace({ view }: { view: WorkspaceView }) {
             <span className="brand-mark"><BriefcaseBusiness size={18} /></span>
             <strong>SmartHire</strong>
           </div>
-          <div className="topbar-caption"><span className="demo-dot" /> Local demo data · saved in this browser</div>
+          <div className="topbar-caption"><span className="demo-dot" /> {account.mode === "real" ? "Account records · saved securely" : "Local demo data · saved in this browser"}</div>
           <div className="topbar-actions">
             <Button variant="ghost" size="icon" aria-label="Open HireMate" title="Open HireMate" onClick={() => setQuickChatOpen(true)}>
               <MessageCircle size={18} />
@@ -196,9 +200,16 @@ export function SmartHireWorkspace({ view }: { view: WorkspaceView }) {
             <Button asChild variant="ghost" size="icon" aria-label="Notifications" title="Notifications" className="notification-button">
               <Link to="/notifications"><Bell size={18} />{unreadCount > 0 && <span className="notification-dot" />}</Link>
             </Button>
-            <Button variant="outline" className="top-role-button" onClick={() => setAccountPickerOpen(true)}>
+            {account.user ? <>
+              <Button variant="outline" className="top-role-button" onClick={() => account.setMode(account.mode === "real" ? "demo" : "real")}>
+                <span className="avatar-initials">{account.mode === "real" ? (account.role?.slice(0, 1).toUpperCase() ?? "A") : roleInitial(state.role)}</span>
+                {account.mode === "real" ? "Sample workspace" : "Real account"}
+              </Button>
+              {account.mode === "real" && <Button variant="ghost" size="icon" aria-label="Sign out" title="Sign out" onClick={() => void account.signOut()}><LogOut size={17} /></Button>}
+            </> : <Button asChild variant="outline" className="top-role-button"><Link to="/auth">Sign in</Link></Button>}
+            {account.mode === "demo" && <Button variant="outline" className="top-role-button" onClick={() => setAccountPickerOpen(true)}>
               <span className="avatar-initials">{roleInitial(state.role)}</span>{roleTitle(state.role)} demo
-            </Button>
+            </Button>}
             <Button variant="ghost" size="icon" className="mobile-menu-button" aria-label="Open navigation" onClick={() => setMobileMenuOpen(true)}>
               <Compass size={18} />
             </Button>
@@ -208,13 +219,13 @@ export function SmartHireWorkspace({ view }: { view: WorkspaceView }) {
         <div className="workspace-content">
           <div className="page-heading-row">
             <div>
-              <p className="eyebrow">{roleTitle(state.role)} workspace</p>
+              <p className="eyebrow">{account.mode === "real" ? `${account.role ?? "Account"} workspace` : `${roleTitle(state.role)} workspace`}</p>
               <h1>{details.title}</h1>
-              <p className="page-subtitle">{details.description}</p>
+              <p className="page-subtitle">{account.mode === "real" ? "Real account activity, scoped to your signed-in role." : details.description}</p>
             </div>
-            <Badge variant="outline" className="sample-badge">SAMPLE DATA</Badge>
+            <Badge variant="outline" className="sample-badge">{account.mode === "real" ? "REAL ACCOUNT" : "SAMPLE DATA"}</Badge>
           </div>
-          <ViewContent view={view} />
+          {account.mode === "real" ? <RealHiringWorkspace view={view} /> : <ViewContent view={view} />}
         </div>
       </main>
 

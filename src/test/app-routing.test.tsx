@@ -18,6 +18,7 @@ describe("App routing", () => {
   it("matches every SmartHire workspace page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const paths = [
+      "/auth",
       "/discover",
       "/shortlist",
       "/applications",

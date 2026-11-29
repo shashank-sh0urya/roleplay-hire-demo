@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ApplicationsRouteImport } from './routes/applications'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CompaniesRouteImport } from './routes/companies'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as HiremateRouteImport } from './routes/hiremate'
@@ -37,6 +38,11 @@ const AdminRoute = AdminRouteImport.update({
 const ApplicationsRoute = ApplicationsRouteImport.update({
   id: '/applications',
   path: '/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompaniesRoute = CompaniesRouteImport.update({
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/applications': typeof ApplicationsRoute
+  '/auth': typeof AuthRoute
   '/companies': typeof CompaniesRoute
   '/discover': typeof DiscoverRoute
   '/hiremate': typeof HiremateRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/applications': typeof ApplicationsRoute
+  '/auth': typeof AuthRoute
   '/companies': typeof CompaniesRoute
   '/discover': typeof DiscoverRoute
   '/hiremate': typeof HiremateRoute
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/applications': typeof ApplicationsRoute
+  '/auth': typeof AuthRoute
   '/companies': typeof CompaniesRoute
   '/discover': typeof DiscoverRoute
   '/hiremate': typeof HiremateRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/applications'
+    | '/auth'
     | '/companies'
     | '/discover'
     | '/hiremate'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/applications'
+    | '/auth'
     | '/companies'
     | '/discover'
     | '/hiremate'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/applications'
+    | '/auth'
     | '/companies'
     | '/discover'
     | '/hiremate'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   ApplicationsRoute: typeof ApplicationsRoute
+  AuthRoute: typeof AuthRoute
   CompaniesRoute: typeof CompaniesRoute
   DiscoverRoute: typeof DiscoverRoute
   HiremateRoute: typeof HiremateRoute
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/applications'
       fullPath: '/applications'
       preLoaderRoute: typeof ApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/companies': {
@@ -319,6 +339,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   ApplicationsRoute: ApplicationsRoute,
+  AuthRoute: AuthRoute,
   CompaniesRoute: CompaniesRoute,
   DiscoverRoute: DiscoverRoute,
   HiremateRoute: HiremateRoute,

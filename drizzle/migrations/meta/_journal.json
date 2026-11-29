@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795924711947,
+      "tag": "0000_create_smarthire_real_hiring_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795924799431,
+      "tag": "0001_tighten_smarthire_profile_and_trigger_privileges",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795924840539,
+      "tag": "0002_index_smarthire_hiring_relations",
+      "breakpoints": true
+    }
+  ]
 }

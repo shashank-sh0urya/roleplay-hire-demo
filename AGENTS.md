@@ -33,3 +33,5 @@ use the editor.
 
 - Keep shared SmartHire workspace state in a root-level provider so every file-based page uses the same data and actions.
 - Give the named SmartHire work areas separate TanStack leaf routes so links, browser history, and page metadata remain dependable.
+- Keep signed-in account state and production records separate from browser-local sample data, so demo actions never alter real hiring activity.
+- Store authorization in database-managed roles and enforce each production workflow with row-level policies, so browser state cannot grant access.

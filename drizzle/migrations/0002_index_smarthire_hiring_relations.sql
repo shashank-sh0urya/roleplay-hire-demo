@@ -1,0 +1,13 @@
+CREATE INDEX IF NOT EXISTS application_messages_application_id_idx ON public.application_messages (application_id);
+CREATE INDEX IF NOT EXISTS application_messages_sender_id_idx ON public.application_messages (sender_id);
+CREATE INDEX IF NOT EXISTS applications_applicant_id_idx ON public.applications (applicant_id);
+CREATE INDEX IF NOT EXISTS chat_history_user_id_idx ON public.chat_history (user_id);
+CREATE INDEX IF NOT EXISTS interviews_application_id_idx ON public.interviews (application_id);
+CREATE INDEX IF NOT EXISTS interviews_candidate_id_idx ON public.interviews (candidate_id);
+CREATE INDEX IF NOT EXISTS interviews_job_id_idx ON public.interviews (job_id);
+CREATE INDEX IF NOT EXISTS interviews_recruiter_id_idx ON public.interviews (recruiter_id);
+CREATE INDEX IF NOT EXISTS jobs_company_id_idx ON public.jobs (company_id);
+CREATE INDEX IF NOT EXISTS jobs_owner_id_idx ON public.jobs (owner_id);
+CREATE INDEX IF NOT EXISTS notifications_user_id_created_at_idx ON public.notifications (user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS resumes_user_id_idx ON public.resumes (user_id);
+CREATE INDEX IF NOT EXISTS shortlists_job_id_idx ON public.shortlists (job_id);
