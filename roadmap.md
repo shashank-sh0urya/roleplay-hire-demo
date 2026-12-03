@@ -1,9 +1,9 @@
 # SmartHire AI delivery checklist
 
-- [x] Preserve the existing responsive SmartHire workspace, routes, sample data, and demo modules.
-- [ ] Add real account sign-in, secure candidate/recruiter roles, and the database-backed profile and application workflows confirmed by the user.
-- [ ] Add owner-scoped profiles, companies, jobs, applications, shortlists, interviews, notifications, roadmaps, chat, and resume records.
-- [ ] Add private resume/photo storage, recruiter-owned job management, deadline/duplicate-safe applications, and protected status changes.
-- [ ] Connect candidate, recruiter, interview, selection-location, and notification screens to saved records with realtime updates.
-- [ ] Configure app emails after the user sets up a verified sender domain; preserve the clearly labelled AI demo fallback until AI access is configured.
-- [ ] Validate database policies, core account workflows, routes, tests, and desktop/mobile behavior; report only tests actually run.
+- [x] Preserve the existing SmartHire workspace, routes, visual identity, sample data, and demo modules.
+- [x] Add real account sign-in, database-managed roles, owner-scoped records, and private resume/profile-photo storage.
+- [ ] Complete production job search/details, separate shortlist/apply flows, duplicate-safe applications, and saved search/alert workflows.
+- [ ] Complete editable candidate profile sections, recruiter-owned company/job/applicant workflows, interviews, status history, and verified selection-location details.
+- [ ] Add realtime and in-app notification behavior for saved production records; keep sample records visibly separate.
+- [ ] Add secure AI career tools with an honest demo fallback; configure app emails only after a sender domain is set up.
+- [ ] Validate database access rules, core candidate-to-recruiter flow, routes, tests, and desktop/mobile behavior; report only checks actually run.
