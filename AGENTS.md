@@ -35,3 +35,4 @@ use the editor.
 - Give the named SmartHire work areas separate TanStack leaf routes so links, browser history, and page metadata remain dependable.
 - Keep signed-in account state and production records separate from browser-local sample data, so demo actions never alter real hiring activity.
 - Store authorization in database-managed roles and enforce each production workflow with row-level policies, so browser state cannot grant access.
+- Keep authenticated backend end-to-end coverage under `e2e/` with Playwright and dedicated accounts, so real profile persistence and access rules are exercised without storing credentials in the repository.
